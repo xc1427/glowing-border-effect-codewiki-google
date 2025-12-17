@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowing Border Effect</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Text:wght@400;500">
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      color-scheme: dark;
+      background-color: #131314;
+    }
+
+    :root {
+      --text-font-family: "Google Sans Text", sans-serif;
+
+      --surface: light-dark(#f9fbfe, #000);
+      --on-surface: light-dark(#002549, #fff);
+      --accent: light-dark(#44a2ff, #007af4);
+      --on-accent: light-dark(#007af4, #fff);
+      --accent-surface: light-dark(#deecfd, #253145);
+      --neutral: light-dark(#5e5e5e, #818181);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .search-container {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      background-color: color-mix(in srgb, var(--accent-surface) 95%, var(--neutral));
+      border-radius: 50px;
+      padding: 1px;
+      transition: background-color .2s ease;
+      box-shadow: 0 34px 84px -30px rgba(0, 0, 0, .149), 0 -80px 100px 60px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .search-container:focus-within {
+      background-color: var(--accent);
+    }
+
+    .search-container.shine::after,
+    .search-container.shine::before {
+      width: 300px;
+      aspect-ratio: 2 / 1;
+      transition: width .6s ease;
+    }
+
+    .shine::before,
+    .shine::after {
+      content: "";
+      position: absolute;
+      background: radial-gradient(100% 100% at right, var(--surface), var(--on-accent) 5%, var(--accent) 40%, transparent 80%);
+      offset-path: border-box;
+      offset-anchor: 100% 50%;
+      animation: trail 4s infinite linear;
+      z-index: 1;
+      transition: opacity .2s ease;
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .shine.shine::before {
+      animation: trail 15s infinite linear;
+      opacity: .5;
+    }
+
+    .shine.shine::after {
+      animation: trail-offset 15s infinite linear;
+      offset-distance: 50%;
+    }
+
+    .search-input {
+      /* toggle its visibility to see the full shape of pseudo-elements */
+      /* visibility: hidden; */
+      flex: 1;
+      padding: 32px 50px 32px 50px;
+      border: none;
+      border-radius: 49px;
+      font-size: 21px;
+      font-family: var(--text-font-family);
+      letter-spacing: -.02em;
+      z-index: 2;
+      background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(34px);
+      transition: background-color .2s ease-in-out;
+    }
+
+    input:focus {
+      outline: none;
+    }
+
+    @keyframes trail {
+      0% {
+        offset-distance: 0%;
+      }
+      100% {
+        offset-distance: 100%;
+      }
+    }
+
+    @keyframes trail-offset {
+      0% {
+        offset-distance: 50%;
+      }
+      100% {
+        offset-distance: 150%;
+      }
+    }
+  </style>
+  <style>
+    .trial {
+      margin-top: 100px;
+      height: 500px;
+      width: 500px;
+      border: 1px solid beige;
+      background: radial-gradient(100% 100% at right, var(--surface), var(--on-accent) 5%, var(--accent) 40%, transparent 80%);
+      filter: blur(5px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="search-container shine">
+      <input type="text" autocomplete="off" class="search-input" placeholder="Find open source repos">
+    </div>
+  </div>
+
+  <!-- This is a trial ground to show a particular effect brought by some CSS properties -->
+  <!-- <div class="container">
+    <div class="trial"></div>
+  </div> -->
+</body>
+
+</html>
